@@ -16,9 +16,12 @@ firmware from QNAP and throw it away after the run.
 
 ## Models
 
-| Model | QTS |
-|---|---|
-| TS-439 Pro | 4.2.6 |
+| Model | QTS | What the test does |
+|---|---|---|
+| TS-439 Pro | 4.2.6 | opens the firmware and checks its sums, no more yet |
+
+The tests run after a change, and once a week with the newest firmware and the
+newest packages of Alpine.
 
 ## Licence
 
