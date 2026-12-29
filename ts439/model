@@ -1,0 +1,24 @@
+# TS-439 Pro, for the scripts of QTS 4.2.6
+
+# the boot disk: megabytes, and sectors in each copy of the system
+dom='125 108544'
+
+# kernel FROM TO: the kernel of the firmware, for the VM
+kernel()
+{
+	cp "$1" "$2"
+}
+
+# machine DIR ACCEL: options of qemu-system-x86_64.  The kernel of QNAP names a
+# disk by its SCSI host: 4 is sdx, the boot disk, and 6 to 9 are sda to sdd.
+# The first controller has the hosts 0 to 5.
+machine()
+{
+	cat <<-E
+	-machine pc,accel=$2 -cpu n270 -smp 1 -m 512
+	-device ich9-ahci,id=s,addr=5 -device ich9-ahci,id=t,addr=6
+	-drive id=dom,file=$1/dom.img,format=raw,if=none,cache=unsafe
+	-device ide-hd,drive=dom,bus=s.4
+	-device ide-hd,drive=d1,bus=t.0 -device ide-hd,drive=d2,bus=t.1
+	E
+}
